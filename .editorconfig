@@ -7,3 +7,11 @@ end_of_line = lf
 insert_final_newline = true
 indent_size = 2
 indent_style = space
+
+# SHFMT settings
+# --case-indent
+switch_case_indent = true
+
+[*.bats]
+# --keep-padding
+keep_padding = true
