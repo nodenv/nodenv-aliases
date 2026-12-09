@@ -11,7 +11,3 @@ indent_style = space
 # SHFMT settings
 # --case-indent
 switch_case_indent = true
-
-[*.bats]
-# --keep-padding
-keep_padding = true
