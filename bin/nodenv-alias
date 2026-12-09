@@ -28,7 +28,7 @@ get_script_dir() {
   # while $src is a symlink, resolve it
   while [ -h "$src" ]; do
     dir="${src%/*}"
-    src="$( resolve_link "$src" )"
+    src="$(resolve_link "$src")"
 
     # If $src was a relative symlink (so no "/" as prefix),
     # need to resolve it relative to the symlink base directory
@@ -120,8 +120,11 @@ recommended_aliases() {
 }
 
 abort() {
-  { if [ "$#" -eq 0 ]; then cat -
-    else echo "nodenv-alias: $*"
+  {
+    if [ "$#" -eq 0 ]; then
+      cat -
+    else
+      echo "nodenv-alias: $*"
     fi
   } >&2
   exit 1
@@ -137,7 +140,10 @@ if [ --complete = "$1" ]; then
   elif [ "$#" = 0 ]; then
     echo --auto
     echo --list
-    { recommended_aliases; echo_lines_with_symlinks ./*; } | sort -u
+    {
+      recommended_aliases
+      echo_lines_with_symlinks ./*
+    } | sort -u
   fi
   exit 0
 fi
@@ -147,17 +153,21 @@ case "$#" in
   2)
     case "$1" in --*)
       case "$2" in -*) abort < <(nodenv-help --usage alias) ;; esac
-      exec nodenv-alias "$2" "$1" ;;
+      exec nodenv-alias "$2" "$1"
+      ;;
     esac
-    if [ -e "$1" ] && [ ! -L "$1" ]; then abort "Not clobbering $1"
+    if [ -e "$1" ] && [ ! -L "$1" ]; then
+      abort "Not clobbering $1"
     elif [ --remove = "$2" ]; then
-      if [ -L "$1" ]; then rm "$1"
-      else abort "No such alias $1"
+      if [ -L "$1" ]; then
+        rm "$1"
+      else
+        abort "No such alias $1"
       fi
     elif [ --auto = "$2" ]; then
       case "$1" in
         *) cleanup_invalid "$1" && auto_symlink_point "$1" ;;
-        # *) abort "Don't know how to automatically alias $1" ;;
+          # *) abort "Don't know how to automatically alias $1" ;;
       esac
     else
       echo "$1 => $2"
@@ -180,11 +190,16 @@ case "$#" in
         abort < <(nodenv-help --usage alias)
         ;;
       *)
-        if [ -L "$1" ]; then readlink "$1"
-        elif [ -d "$1" ]; then abort "$1 is an install, not an alias"
-        elif [ -e "$1" ]; then abort "$1 exists but is not an alias"
-        else abort "$1 does not exist"
+        if [ -L "$1" ]; then
+          readlink "$1"
+        elif [ -d "$1" ]; then
+          abort "$1 is an install, not an alias"
+        elif [ -e "$1" ]; then
+          abort "$1 exists but is not an alias"
+        else
+          abort "$1 does not exist"
         fi
+        ;;
     esac
     ;;
 
