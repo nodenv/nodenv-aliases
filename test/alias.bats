@@ -3,7 +3,7 @@
 load test_helper
 
 @test "nodenv-alias 0.8 --auto" {
-  create_versions 0.8.0  0.8.5  0.8.10
+  create_versions 0.8.0 0.8.5 0.8.10
 
   run nodenv-alias 0.8 --auto
   assert_success
@@ -11,7 +11,7 @@ load test_helper
 }
 
 @test "nodenv-alias 4 --auto" {
-  create_versions 4.4.4  4.7.2  4.7.11
+  create_versions 4.4.4 4.7.2 4.7.11
 
   run nodenv-alias 4 --auto
   assert_success
@@ -19,7 +19,7 @@ load test_helper
 }
 
 @test "nodenv-alias iojs-1.2 --auto" {
-  create_versions iojs-1.2.0  iojs-1.2.5  iojs-1.2.10 iojs-1.2.7 iojs-1.2.8 iojs-1.2.9
+  create_versions iojs-1.2.0 iojs-1.2.5 iojs-1.2.10 iojs-1.2.7 iojs-1.2.8 iojs-1.2.9
 
   run nodenv-alias iojs-1.2 --auto
   assert_success
@@ -27,7 +27,7 @@ load test_helper
 }
 
 @test "nodenv-alias name 0.8.5" {
-  create_versions 0.8.0  0.8.5  0.8.10
+  create_versions 0.8.0 0.8.5 0.8.10
 
   run nodenv-alias name 0.8.5
   assert_success
@@ -35,10 +35,10 @@ load test_helper
 }
 
 @test "nodenv-alias --auto" {
-  create_versions 0.8.0        0.8.5        0.8.10
-  create_versions iojs-1.10.1  iojs-1.10.7  iojs-1.10.23
-  create_versions 4.0.0        4.4.2        4.4.11
-  create_versions 8.0.0        8.0.0-rc.0   8.0.0-rc.1   8.0.0-rc.2
+  create_versions 0.8.0 0.8.5 0.8.10
+  create_versions iojs-1.10.1 iojs-1.10.7 iojs-1.10.23
+  create_versions 4.0.0 4.4.2 4.4.11
+  create_versions 8.0.0 8.0.0-rc.0 8.0.0-rc.1 8.0.0-rc.2
 
   run nodenv-alias --auto
 
