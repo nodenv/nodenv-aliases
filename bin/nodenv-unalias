@@ -4,8 +4,8 @@
 #
 # Usage: nodenv unalias <alias> [<alias> ...]
 
+# Provide nodenv completions
 case "$1" in
-  # Provide nodenv completions
   --complete)
     nodenv-alias --list | awk '{print $1}'
     exit 0
